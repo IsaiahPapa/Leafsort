@@ -66,8 +66,10 @@ try FileManager.default.createDirectory(at: output, withIntermediateDirectories:
         }
     }
 }
-let app = NSApplication.shared
-app.setActivationPolicy(.regular)
-let capture = Capture()
-capture.begin()
-app.run()
+MainActor.assumeIsolated {
+    let app = NSApplication.shared
+    app.setActivationPolicy(.regular)
+    let capture = Capture()
+    capture.begin()
+    withExtendedLifetime(capture) { app.run() }
+}
