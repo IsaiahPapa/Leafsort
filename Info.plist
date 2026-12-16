@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.leafsort.flow</string>
+<key>CFBundleName</key><string>Leafsort Flow</string>
+<key>CFBundleDisplayName</key><string>Leafsort Flow</string>
+<key>CFBundleExecutable</key><string>Leafsort</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>0.4</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSDownloadsFolderUsageDescription</key><string>Preview and sort the files you select in Downloads.</string>
+<key>NSDocumentsFolderUsageDescription</key><string>Preview and sort the files you select in Documents.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Preview and sort the files you select on your Desktop.</string>
+</dict></plist>
