@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src blob: data:; frame-src blob:; worker-src blob:; font-src blob:; media-src blob:; object-src blob:">
+<title>Leafsort</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="left">
+    <div class="brand" aria-label="Leafsort">
+      <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="fold" x1="0" x2=".5" y1="0" y2="1"><stop stop-color="#619aff"/><stop offset="1" stop-color="#244fff"/></linearGradient></defs>
+        <path fill="#b7ceff" d="M5 6q0-3 3-3h13q3 0 3 3v21Q5 27 5 18Z" transform="rotate(-17 15 22)"/>
+        <path fill="#719fff" d="M11 5q0-3 3-3h13q3 0 3 3v23H11Z" transform="rotate(5 20 20)"/>
+        <path fill="url(#fold)" d="M4 24C23 24 12 10 35 10Q35 36 16 36Q6 36 4 24Z"/>
+        <path fill="#1643cb" d="M4 24Q16 29 26 21Q11 39 4 24Z"/>
+      </svg><span>Leafsort</span>
+    </div>
+    <div class="open">
+      <button id="folder" title="Choose a folder (⌘O)">Open folder</button>
+      <button id="more" title="Open options" aria-label="Open options" aria-expanded="false"><i data-i="down"></i></button>
+      <div id="options" hidden>
+        <button id="files"><i data-i="doc"></i>Open files…</button>
+        <label><input id="deep" type="checkbox">Flatten subfolders</label>
+        <small>Applies to the next folder you open</small>
+        <label><input id="auto" type="checkbox">Autoplay audio (A)</label>
+        <button id="help"><i data-i="keyboard"></i>Keyboard shortcuts<kbd>?</kbd></button>
+      </div>
+    </div>
+    <button id="back" hidden aria-label="Back to parent folder"><i data-i="left"></i><span id="levelName"></span></button>
+  </div>
+  <div class="meter" title="Session progress">
+    <div><span id="mode"></span><span id="counter"></span></div>
+    <div class="track"><span id="progress"></span></div>
+  </div>
+  <div class="topActions"><span id="autoState" hidden>Auto</span>
+    <button id="filter" title="Filter by extension (F)" aria-label="Filter by extension"><i data-i="filter"></i><span id="filterText"></span></button>
+    <button id="expand" title="Focus mode (Space)" aria-label="Focus mode" aria-pressed="false"><i data-i="expand"></i></button>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="File preview">
+    <div id="surface">
+      <div id="content"></div>
+      <canvas id="mesh" aria-label="Drag to rotate. Scroll to zoom." hidden></canvas>
+    </div>
+    <div id="flights" aria-hidden="true"></div>
+    <div id="util">
+      <button id="backdrop" hidden title="Change background (B)" aria-label="Change background"><i data-i="contrast"></i></button>
+      <div id="tools" hidden>
+        <button id="plus" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button>
+        <button id="reset" title="Reset view" aria-label="Reset view"><i data-i="reset"></i></button>
+        <button id="minus" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button>
+      </div>
+    </div>
+    <div id="pages" hidden>
+      <button id="previous" aria-label="Previous page">‹</button><span id="pageNo"></span><button id="next" aria-label="Next page">›</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div id="fileArea">
+    <button id="identity" aria-label="File details" aria-expanded="false">
+      <span id="name" aria-live="polite"></span>
+      <span id="summary"></span>
+    </button>
+    <div id="details" hidden>
+      <div id="badge"><i data-i="cube"></i><span id="kind"></span></div>
+      <div id="fullName"></div>
+      <div id="source"></div>
+      <div id="meta"></div>
+      <div id="hint"></div>
+      <button id="reveal" hidden title="Show in Finder (⌘R)"><i data-i="finder"></i>Show in Finder</button>
+    </div>
+  </div>
+  <div id="actions" role="group" aria-label="Decide on this file">
+    <button id="trash" title="Queue for Trash (←)"><i data-i="left"></i>Trash</button>
+    <button id="later" title="Decide later (↑)"><i data-i="up"></i>Later</button>
+    <button id="keep" title="Keep (→)">Keep<i data-i="right"></i></button>
+  </div>
+  <div class="queue">
+    <button id="undo" title="Undo (⌘Z)" aria-label="Undo"><i data-i="undo"></i></button>
+    <button id="review" disabled title="Review Trash (⌘ Return)" aria-label="Review Trash"><i data-i="trash"></i><span>Review</span><b id="nTrash">0</b></button>
+  </div>
+</footer>
+<div id="notice" role="status"></div>
+<div id="kept" class="sr"></div>
+<dialog id="types"><div class="dialog-top"><h2>File types</h2><button id="closeFilter" aria-label="Close"><i data-i="x"></i></button></div>
+<input id="search" placeholder="Search extensions" aria-label="Search extensions" autocomplete="off">
+<div id="matches"></div></dialog>
+<dialog id="modal"><h2 id="title"></h2><p id="body"></p><div id="list"></div><div class="end"><button id="cancel">Cancel</button><button id="ok" class="solid">OK</button></div></dialog>
+<input hidden type="file" id="picker" webkitdirectory multiple>
+<input hidden type="file" id="filepicker" multiple>
+<script>/*MESH*/</script><script>/*VIEWER*/</script><script>/*APP*/</script>
+</body></html>
