@@ -1,0 +1,11 @@
+# 40 x 40 x 30 units, quad base and four sides
+v -20 -20 0
+v 20 -20 0
+v 20 20 0
+v -20 20 0
+v 0 0 30
+f 4 3 2 1
+f 1 2 5
+f 2 3 5
+f 3 4 5
+f 4 1 5
