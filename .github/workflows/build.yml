@@ -1,0 +1,19 @@
+name: Build and test Leafsort
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node Tests/test.js
+      - run: LEAFSORT_OFFLINE=1 bash "Build and Run.command" --build-only
+      - run: Leafsort.app/Contents/MacOS/Leafsort --test-samples
+      - run: ditto -c -k --keepParent Leafsort.app Leafsort-mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Leafsort-mac
+          path: Leafsort-mac.zip
